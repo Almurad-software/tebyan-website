@@ -3,16 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تطبيق تبيان - جارٍ التوجيه...</title>
+    <title>تطبيق تبيان - سجّل ديونك بكل أمان</title>
+    <meta name="description" content="حمّل تطبيق تبيان الآن لإدارة وتوثيق الديون والحسابات بكل سهولة وموثوقية.">
+
+    <!-- أيقونات المتصفح والهواتف -->
+    <link rel="icon" type="image/png" href="https://tebyanapp.com/dl/og-image.png">
+    <link rel="apple-touch-icon" href="https://tebyanapp.com/dl/og-image.png">
+
+    <!-- وسوم المعاينة في واتساب وتطبيقات المراسلة (Open Graph) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="تطبيق تبيان">
+    <meta property="og:title" content="تطبيق تبيان - سجّل ديونك بكل أمان">
+    <meta property="og:description" content="حمّل تطبيق تبيان مباشرة لهاتفك (أندرويد أو آيفون).">
+    <meta property="og:url" content="https://tebyanapp.com/dl">
+    <meta property="og:image" content="https://tebyanapp.com/dl/og-image.png">
+    <meta property="og:image:secure_url" content="https://tebyanapp.com/dl/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+
+    <!-- وسوم المعاينة في منصة X -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="تطبيق تبيان - سجّل ديونك بكل أمان">
+    <meta name="twitter:description" content="حمّل تطبيق تبيان مباشرة لهاتفك.">
+    <meta name="twitter:image" content="https://tebyanapp.com/dl/og-image.png">
+
     <style>
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f6f8;
+            background: linear-gradient(135deg, #f4f6f8 0%, #e9eef5 100%);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -20,77 +45,127 @@
             color: #333;
             direction: rtl;
         }
+
         .container {
             background: #ffffff;
             padding: 40px 30px;
-            border-radius: 16px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(7, 13, 31, 0.08);
             text-align: center;
             max-width: 400px;
             width: 90%;
         }
+
+        .app-logo {
+            width: 84px;
+            height: 84px;
+            border-radius: 20px;
+            object-fit: cover;
+            margin: 0 auto 16px;
+            box-shadow: 0 6px 16px rgba(15, 59, 162, 0.15);
+            display: block;
+        }
+
         .logo-title {
             color: #070d1f;
             font-size: 24px;
             font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            font-size: 14px;
             margin-bottom: 20px;
         }
+
         .spinner {
-            margin: 20px auto;
-            width: 48px;
-            height: 48px;
-            border: 4px solid #e0e0e0;
+            margin: 18px auto;
+            width: 42px;
+            height: 42px;
+            border: 4px solid #e5e7eb;
             border-top: 4px solid #0f3ba2;
             border-radius: 50%;
-            animation: spin 1s linear infinite;
+            animation: spin 0.9s linear infinite;
         }
+
         @keyframes spin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
+
         .status-text {
-            color: #555555;
+            color: #4b5563;
             font-size: 15px;
             line-height: 1.6;
         }
+
+        .fallback-btn {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 12px 24px;
+            background-color: #0f3ba2;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.4s ease, background-color 0.2s ease;
+            pointer-events: none;
+        }
+
+        .fallback-btn.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .fallback-btn:hover {
+            background-color: #0a2a75;
+        }
     </style>
+
     <script>
-        window.onload = function() {
-            // جلب أية كودات دعوة أو معاملات من الرابط (مثال: ?ref=123)
-            var queryString = window.location.search; 
-
-            // 1. رابط متجر جوجل بلاي (مظبوط بحزمتك com.almurad.tebyan)
+        window.onload = function () {
+            var queryString = window.location.search;
             var googlePlayUrl = "https://play.google.com/store/apps/details?id=com.almurad.tebyan" + queryString;
-            
-            // 2. حالة النشر على App Store (تم إعدادها حالياً كـ false حتى تكتمل مراجعة أبل)
-            // فور قبول ونشر التطبيق رسمياً على App Store، غير الكلمة من false إلى true
-            var isIosPublished = false; 
 
-            // رابط متجر أبل (بناءً على Apple ID: 6790076498)
-            var appStoreUrl = isIosPublished 
+            // غيّر القيمة إلى true فور نشر التطبيق رسمياً على App Store
+            var isIosPublished = false;
+
+            var appStoreUrl = isIosPublished
                 ? "https://apps.apple.com/app/id6790076498" + queryString
                 : "https://tebyanapp.com/" + queryString;
 
             var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+            var isIOS = /iPad|iPhone|iPod/.test(userAgent) && !window.MSStream;
+            var targetUrl = isIOS ? appStoreUrl : googlePlayUrl;
 
-            // تنفيذ التحويل التلقائي خلال نصف ثانية
-            setTimeout(function() {
-                if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
-                    // توجيه مستخدمي آيفون وآيباد
-                    window.location.replace(appStoreUrl);
-                } else {
-                    // توجيه مستخدمي أندرويد وبقية الأجهزة
-                    window.location.replace(googlePlayUrl);
+            var manualBtn = document.getElementById("manual-btn");
+            if (manualBtn) {
+                manualBtn.href = targetUrl;
+            }
+
+            setTimeout(function () {
+                window.location.replace(targetUrl);
+            }, 400);
+
+            setTimeout(function () {
+                if (manualBtn) {
+                    manualBtn.classList.add("visible");
                 }
-            }, 500);
+            }, 2000);
         };
     </script>
 </head>
 <body>
     <div class="container">
+        <img src="https://tebyanapp.com/dl/og-image.png" alt="شعار تطبيق تبيان" class="app-logo">
         <div class="logo-title">تطبيق تبيان</div>
+        <div class="subtitle">سجّل ديونك بكل أمان وموثوقية</div>
         <div class="spinner"></div>
         <p class="status-text">جارٍ تحويلك تلقائياً إلى المتجر المناسب لجهازك...</p>
+        <a id="manual-btn" href="https://play.google.com/store/apps/details?id=com.almurad.tebyan" class="fallback-btn">اضغط هنا للانتقال يدوياً</a>
     </div>
 </body>
 </html>
